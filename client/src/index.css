@@ -1,0 +1,108 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #FAF8F4;
+  --bg-secondary: #F2EDE4;
+  --bg-elevated: #FFFFFF;
+  --border-color: #E3DBD0;
+  --text-primary: #26211B;
+  --text-muted: #6C6256;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-primary: #171411;
+  --bg-secondary: #1F1B17;
+  --bg-elevated: #27221D;
+  --border-color: #3A322B;
+  --text-primary: #F4EFE7;
+  --text-muted: #B6AA99;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Refined Leaflet styling to blend with Haven aesthetic */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  z-index: 10;
+  background-color: var(--bg-secondary);
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.86) contrast(1.06) saturate(0.8);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -12px rgba(44, 38, 32, 0.22);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 220px;
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-elevated);
+}
+
+.haven-price-marker {
+  background: #2C2620;
+  color: #FAF8F4;
+  border: 1.5px solid #B08D57;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.haven-price-marker:hover {
+  background: #B08D57;
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B08D57;
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+uploads/properties/*
+uploads/avatars/*
+!uploads/.gitkeep
+!uploads/properties/.gitkeep
+!uploads/avatars/.gitkeep
+*.log
+coverage/
